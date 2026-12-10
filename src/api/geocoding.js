@@ -5,10 +5,12 @@ export async function searchCities(query) {
     return [];
   }
 
+  const language = /[\u0370-\u03FF]/.test(query) ? "el" : "en";
+
   const params = new URLSearchParams({
     name: query,
     count: 5,
-    language: "en",
+    language: language,
     format: "json",
   });
 

@@ -3,6 +3,8 @@ import { useWeather } from "./hooks/useWeather";
 import { SearchBar } from "./components/SearchBar/SearchBar";
 import { CurrentWeather } from "./components/CurrentWeather/CurrentWeather";
 import { Forecast } from "./components/Forecast/Forecast";
+import { getWeatherInfo } from "./utils/weatherCodes";
+import { getTheme } from "./utils/theme";
 import "./App.css";
 
 function App() {
@@ -18,8 +20,18 @@ function App() {
     selectedCity.longitude
   );
 
+  const theme = weather
+  ? getTheme(
+      weather.current.isDay,
+      getWeatherInfo(weather.current.weatherCode).category
+    )
+  : null;
+
+  
   return (
-    <main className="app">
+    <main className="app"
+    style={theme ? { background: theme.background, color: theme.text } : undefined}
+    > 
       <SearchBar onSelectCity={setSelectedCity} />
 
       <h1>

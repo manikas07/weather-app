@@ -1,25 +1,30 @@
-import { useWeather } from "./hooks/useWeather";
-import { getWeatherInfo } from "./utils/weatherCodes";
 import { useState } from "react";
+import { useWeather } from "./hooks/useWeather";
 import { SearchBar } from "./components/SearchBar/SearchBar";
+import { CurrentWeather } from "./components/CurrentWeather/CurrentWeather";
+import { Forecast } from "./components/Forecast/Forecast";
 import "./App.css";
 
 function App() {
-
   const [selectedCity, setSelectedCity] = useState({
     name: "Athens",
     country: "Greece",
     latitude: 37.98,
     longitude: 23.73,
   });
-  
-  const { weather, loading, error } = useWeather(selectedCity.latitude, selectedCity.longitude);
 
-    return (
+  const { weather, loading, error } = useWeather(
+    selectedCity.latitude,
+    selectedCity.longitude
+  );
+
+  return (
     <main className="app">
       <SearchBar onSelectCity={setSelectedCity} />
 
-      <h1>{selectedCity.name}</h1>
+      <h1>
+        {selectedCity.name}, {selectedCity.country}
+      </h1>
 
       {loading && <p>Loading...</p>}
 
@@ -27,11 +32,8 @@ function App() {
 
       {weather && !loading && !error && (
         <>
-          <p>
-            {getWeatherInfo(weather.current.weatherCode).icon}{" "}
-            {getWeatherInfo(weather.current.weatherCode).label}
-          </p>
-          <p>{Math.round(weather.current.temperature)}°C</p>
+          <CurrentWeather current={weather.current} />
+          <Forecast daily={weather.daily} />
         </>
       )}
     </main>

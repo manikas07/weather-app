@@ -3,10 +3,13 @@ import { getWeather } from "../api/weather";
 
 export function useWeather(latitude, longitude) {
   const [weather, setWeather] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    if (latitude == null || longitude == null) {
+      return;
+    }
     setLoading(true);
     setError(null);
 

@@ -42,50 +42,52 @@ function App() {
         weather.current.isDay,
         getWeatherInfo(weather.current.weatherCode).category
       )
-    : null;
+    : getTheme(true, "clear");
 
   return (
     <main
       className="app"
-      style={theme ? { background: theme.background, color: theme.text } : undefined}
+      style={{ background: theme.background, color: theme.text }}
     >
-      <SearchBar onSelectCity={setSelectedCity} />
+      <div className="container">
+          <SearchBar onSelectCity={setSelectedCity} />
 
-      <Favorites
-        favorites={favorites}
-        onSelectCity={setSelectedCity}
-        onRemove={removeFavorite}
-      />
+          <Favorites
+            favorites={favorites}
+            onSelectCity={setSelectedCity}
+            onRemove={removeFavorite}
+          />
 
-      {!selectedCity ? (
-        <section className="welcome">
-          <h1>My Weather</h1>
-          <p>Search for a city to see the weather.</p>
-        </section>
-      ) : (
-        <>
-          <h1>
-            {selectedCity.name}, {selectedCity.country}
-            <button
-              type="button"
-              onClick={toggleFavorite}
-              aria-label={isCurrentFavorite ? "Remove from favorites" : "Add to favorites"}
-            >
-              {isCurrentFavorite ? "★" : "☆"}
-            </button>
-          </h1>
-
-          {loading && <p>Loading...</p>}
-          {error && <p>Error: {error}</p>}
-
-          {weather && !loading && !error && (
+          {!selectedCity ? (
+            <section className="welcome">
+              <h1>My Weather</h1>
+              <p>Search for a city to see the weather.</p>
+            </section>
+          ) : (
             <>
-              <CurrentWeather current={weather.current} />
-              <Forecast daily={weather.daily} />
+              <h1>
+                {selectedCity.name}, {selectedCity.country}
+                <button
+                  type="button"
+                  onClick={toggleFavorite}
+                  aria-label={isCurrentFavorite ? "Remove from favorites" : "Add to favorites"}
+                >
+                  {isCurrentFavorite ? "★" : "☆"}
+                </button>
+              </h1>
+
+              {loading && <p>Loading...</p>}
+              {error && <p>Error: {error}</p>}
+
+              {weather && !loading && !error && (
+                <>
+                  <CurrentWeather current={weather.current} />
+                  <Forecast daily={weather.daily} />
+                </>
+              )}
             </>
           )}
-        </>
-      )}
+        </div>
     </main>
   );
 }

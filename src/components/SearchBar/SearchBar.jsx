@@ -6,16 +6,22 @@ export function SearchBar({ onSelectCity }) {
   const [results, setResults] = useState([]);
   const [error, setError] = useState(null);
   const [searched, setSearched] = useState(false);
+  const [searching, setSearching] = useState(false);
+
   async function handleSubmit(event) {
-    event.preventDefault(); // σταματάει το refresh της σελίδας που κάνει η φόρμα
+    event.preventDefault();
     setError(null);
-    setSearched(true);
+    setSearched(false);   // σβήνουμε το μήνυμα της προηγούμενης αναζήτησης
+    setSearching(true);   // ξεκινάμε να ψάχνουμε
 
     try {
       const cities = await searchCities(query);
       setResults(cities);
+      setSearched(true);  // ΤΩΡΑ ξέρουμε το αποτέλεσμα
     } catch (err) {
       setError(err.message);
+    } finally {
+      setSearching(false); // τελειώσαμε, με επιτυχία ή όχι
     }
   }
 
@@ -23,10 +29,8 @@ export function SearchBar({ onSelectCity }) {
     onSelectCity(city);
     setResults([]);
     setQuery("");
-    setSearched(false)
+    setSearched(false);
   }
-
-
 
   return (
     <div className="search-bar">
@@ -40,6 +44,7 @@ export function SearchBar({ onSelectCity }) {
         <button type="submit">Search</button>
       </form>
 
+      {searching && <p>Searching...</p>}
       {error && <p className="error">{error}</p>}
       {searched && results.length === 0 && <p>No cities found</p>}
 

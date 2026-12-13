@@ -7,21 +7,19 @@ import { CurrentWeather } from "./components/CurrentWeather/CurrentWeather";
 import { Forecast } from "./components/Forecast/Forecast";
 import { getWeatherInfo } from "./utils/weatherCodes";
 import { getTheme } from "./utils/theme";
-import { loadJSON, saveJSON } from "./utils/storage"; // ΝΕΟ
+import { loadJSON, saveJSON } from "./utils/storage";
 import "./App.css";
 
 function App() {
-  // ΝΕΟ: ξεκινάμε από την τελευταία πόλη ή από καμία (null)
   const [selectedCity, setSelectedCity] = useState(() => loadJSON("lastCity", null));
 
-  // ΝΕΟ: κάθε φορά που αλλάζει η πόλη, την αποθηκεύουμε
   useEffect(() => {
     if (selectedCity) {
       saveJSON("lastCity", selectedCity);
     }
   }, [selectedCity]);
 
-  // ΝΕΟ: το ?. — αν δεν υπάρχει πόλη, δίνει undefined αντί να σκάσει
+
   const { weather, loading, error } = useWeather(
     selectedCity?.latitude,
     selectedCity?.longitude
@@ -29,7 +27,6 @@ function App() {
 
   const { favorites, addFavorite, removeFavorite, isFavorite } = useFavorites();
 
-  // ΝΕΟ: αν δεν υπάρχει πόλη, δεν είναι αγαπημένη
   const isCurrentFavorite = selectedCity ? isFavorite(selectedCity.id) : false;
 
   function toggleFavorite() {
@@ -60,7 +57,6 @@ function App() {
         onRemove={removeFavorite}
       />
 
-      {/* ΝΕΟ: αν δεν υπάρχει πόλη → καλωσόρισμα, αλλιώς → ο καιρός */}
       {!selectedCity ? (
         <section className="welcome">
           <h1>My Weather</h1>

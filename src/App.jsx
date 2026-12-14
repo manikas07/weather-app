@@ -19,8 +19,7 @@ function App() {
     }
   }, [selectedCity]);
 
-
-  const { weather, loading, error } = useWeather(
+  const { weather, loading, error, isOffline, updatedAt } = useWeather(
     selectedCity?.latitude,
     selectedCity?.longitude
   );
@@ -45,56 +44,65 @@ function App() {
     : getTheme(true, "clear");
 
   return (
-    <main
-      className="app"
-      style={{ background: theme.background, color: theme.text }}
-    >
+    <main className="app" style={{ background: theme.background, color: theme.text }}>
       <div className="container">
-          <header className="app-header">
-              <div className="logo">
-                <img src="/weather-icon.svg" alt="" />
-                <span>My Weather</span>
-              </div>
-              <SearchBar onSelectCity={setSelectedCity} />
-          </header>
+        <header className="app-header">
+          <div className="logo">
+            <img src="/weather-icon.svg" alt="" />
+            <span>My Weather</span>
+          </div>
+          <SearchBar onSelectCity={setSelectedCity} />
+        </header>
 
-          <Favorites
-            favorites={favorites}
-            onSelectCity={setSelectedCity}
-            onRemove={removeFavorite}
-          />
+        <Favorites
+          favorites={favorites}
+          onSelectCity={setSelectedCity}
+          onRemove={removeFavorite}
+        />
 
-          {!selectedCity ? (
-            <section className="welcome">
-              <h1>My Weather</h1>
-              <p>Search for a city to see the weather.</p>
-            </section>
-          ) : (
-            <>
-              <h1 className="city-title">
-                {selectedCity.name}, {selectedCity.country}
-                <button
-                  type="button"
-                  className="favorite-toggle"
-                  onClick={toggleFavorite}
-                  aria-label={isCurrentFavorite ? "Remove from favorites" : "Add to favorites"}
-                >
-                  {isCurrentFavorite ? "★" : "☆"}
-                </button>
-              </h1>
+        {!selectedCity ? (
+          <section className="welcome">
+            <h1>My Weather</h1>
+            <p>Search for a city to see the weather.</p>
+          </section>
+        ) : (
+          <>
+            <h1 className="city-title">
+              {selectedCity.name}, {selectedCity.country}
+              <button
+                type="button"
+                className="favorite-toggle"
+                onClick={toggleFavorite}
+                aria-label={isCurrentFavorite ? "Remove from favorites" : "Add to favorites"}
+              >
+                {isCurrentFavorite ? "★" : "☆"}
+              </button>
+            </h1>
 
-              {loading && <p>Loading...</p>}
-              {error && <p>Error: {error}</p>}
+            {isOffline && (
+              <p className="offline-banner">
+                You're offline. Showing data from{" "}
+                {new Date(updatedAt).toLocaleTimeString([], {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                  hour12: false,
+                })}
+                .
+              </p>
+            )}
 
-              {weather && !loading && !error && (
-                <>
-                  <CurrentWeather current={weather.current} />
-                  <Forecast daily={weather.daily} />
-                </>
-              )}
-            </>
-          )}
-        </div>
+            {loading && !weather && <p>Loading...</p>}
+            {error && <p className="offline-banner">{error}</p>}
+
+            {weather && (
+              <>
+                <CurrentWeather current={weather.current} />
+                <Forecast daily={weather.daily} />
+              </>
+            )}
+          </>
+        )}
+      </div>
     </main>
   );
 }

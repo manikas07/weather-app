@@ -1,0 +1,51 @@
+.forecast {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.forecast h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.forecast-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.forecast-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.forecast-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.forecast-icon {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.forecast-temps {
+  display: flex;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.forecast-min {
+  opacity: 0.7;
+}

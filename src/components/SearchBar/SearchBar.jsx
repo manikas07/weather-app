@@ -45,11 +45,11 @@ export function SearchBar({ onSelectCity }) {
         <button type="submit">Search</button>
       </form>
 
-      {searching && <p>Searching...</p>}
-      {error && <p className="error">{error}</p>}
-      {searched && results.length === 0 && <p>No cities found</p>}
-
-      <ul>
+      {searching && <p className="search-message">Searching...</p>}
+      {error && <p className="search-message">{error}</p>}
+      {searched && results.length === 0 && <p className="search-message">No cities found</p>}
+      {results.length > 0 && (
+        <ul className="search-results">
         {results.map((city) => (
           <li key={city.id}>
             <button type="button" onClick={() => handleSelect(city)}>
@@ -58,6 +58,7 @@ export function SearchBar({ onSelectCity }) {
           </li>
         ))}
       </ul>
+      )}
     </div>
   );
 }

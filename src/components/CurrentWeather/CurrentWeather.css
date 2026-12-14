@@ -67,3 +67,26 @@
   font-size: 22px;
   font-weight: 600;
 }
+
+@media (max-width: 600px) {
+  .current-weather {
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .current-icon {
+    font-size: 52px;
+  }
+
+  .current-temp {
+    font-size: 68px;
+  }
+
+  .current-details li {
+    padding: 12px;
+  }
+
+  .detail-value {
+    font-size: 17px;
+  }
+}

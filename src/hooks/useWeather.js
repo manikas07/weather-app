@@ -12,6 +12,15 @@ export function useWeather(latitude, longitude) {
   const [isOffline, setIsOffline] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [onlineCount, setOnlineCount] = useState(0);
+
+  useEffect(() => {
+    function handleOnline() {
+      setOnlineCount((count) => count + 1);
+    }
+    window.addEventListener("online", handleOnline);
+    return () => window.removeEventListener("online", handleOnline);
+  }, []);
 
   useEffect(() => {
     if (latitude == null || longitude == null) {
@@ -43,7 +52,12 @@ export function useWeather(latitude, longitude) {
         }
       })
       .finally(() => setLoading(false));
-  }, [latitude, longitude]);
+  }, [latitude, longitude, onlineCount]);
 
-  return { weather, loading, error, isOffline, updatedAt };
+  return  { weather, loading, error, isOffline, updatedAt };
+}
+
+export async function refreshWeatherCache(latitude, longitude) {
+  const data = await getWeather(latitude, longitude);
+  saveJSON(cacheKey(latitude, longitude), { data, savedAt: Date.now() });
 }

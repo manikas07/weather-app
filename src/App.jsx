@@ -9,6 +9,7 @@ import { getWeatherInfo } from "./utils/weatherCodes";
 import { getTheme } from "./utils/theme";
 import { loadJSON, saveJSON } from "./utils/storage";
 import "./App.css";
+import { usePrefetchFavorites } from "./hooks/usePrefetchFavorites";
 
 function App() {
   const [selectedCity, setSelectedCity] = useState(() => loadJSON("lastCity", null));
@@ -25,6 +26,7 @@ function App() {
   );
 
   const { favorites, addFavorite, removeFavorite, isFavorite } = useFavorites();
+  usePrefetchFavorites(favorites);
 
   const isCurrentFavorite = selectedCity ? isFavorite(selectedCity.id) : false;
 

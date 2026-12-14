@@ -11,3 +11,25 @@
   flex-direction: column;
   gap: 24px;
 }
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.logo img {
+  width: 32px;
+  height: 32px;
+}

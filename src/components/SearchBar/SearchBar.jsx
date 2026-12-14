@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { searchCities } from "../../api/geocoding";
+import "./SearchBar.css";
 
 export function SearchBar({ onSelectCity }) {
   const [query, setQuery] = useState("");
@@ -11,17 +12,17 @@ export function SearchBar({ onSelectCity }) {
   async function handleSubmit(event) {
     event.preventDefault();
     setError(null);
-    setSearched(false);   // σβήνουμε το μήνυμα της προηγούμενης αναζήτησης
-    setSearching(true);   // ξεκινάμε να ψάχνουμε
+    setSearched(false);   
+    setSearching(true);   
 
     try {
       const cities = await searchCities(query);
       setResults(cities);
-      setSearched(true);  // ΤΩΡΑ ξέρουμε το αποτέλεσμα
+      setSearched(true);  
     } catch (err) {
       setError(err.message);
     } finally {
-      setSearching(false); // τελειώσαμε, με επιτυχία ή όχι
+      setSearching(false);
     }
   }
 
@@ -34,7 +35,7 @@ export function SearchBar({ onSelectCity }) {
 
   return (
     <div className="search-bar">
-      <form onSubmit={handleSubmit}>
+      <form className="search-form" onSubmit={handleSubmit}>
         <input
           type="text"
           placeholder="Search for a city..."

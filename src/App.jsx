@@ -50,7 +50,13 @@ function App() {
       style={{ background: theme.background, color: theme.text }}
     >
       <div className="container">
-          <SearchBar onSelectCity={setSelectedCity} />
+          <header className="app-header">
+              <div className="logo">
+                <img src="/weather-icon.svg" alt="" />
+                <span>My Weather</span>
+              </div>
+              <SearchBar onSelectCity={setSelectedCity} />
+          </header>
 
           <Favorites
             favorites={favorites}

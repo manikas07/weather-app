@@ -33,3 +33,20 @@
   width: 32px;
   height: 32px;
 }
+
+.city-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 32px;
+}
+
+.favorite-toggle {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color:#ff9f43; 
+  font-size: 26px;
+}

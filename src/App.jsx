@@ -71,10 +71,11 @@ function App() {
             </section>
           ) : (
             <>
-              <h1>
+              <h1 className="city-title">
                 {selectedCity.name}, {selectedCity.country}
                 <button
                   type="button"
+                  className="favorite-toggle"
                   onClick={toggleFavorite}
                   aria-label={isCurrentFavorite ? "Remove from favorites" : "Add to favorites"}
                 >

@@ -1,3 +1,5 @@
+import "./Favorites.css";
+
 export function Favorites({ favorites, onSelectCity, onRemove }) {
   if (favorites.length === 0) {
     return <p className="favorites-empty">No favorite cities yet. Tap ☆ to add one.</p>;
@@ -5,7 +7,6 @@ export function Favorites({ favorites, onSelectCity, onRemove }) {
 
   return (
     <section className="favorites">
-      <h2>Favorites</h2>
       <ul className="favorites-list">
         {favorites.map((city) => (
           <li key={city.id} className="favorite-chip">
